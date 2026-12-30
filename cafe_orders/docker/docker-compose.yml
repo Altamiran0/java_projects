@@ -1,0 +1,24 @@
+name: cafe_orders
+
+services:
+
+  postgres_db:
+    image: postgres:19-alpine
+    restart: always
+    volumes:
+      - type: tmpfs
+        target: /dev/shm
+        tmpfs:
+          size: 134217728
+      -  type: volume
+         source: postgres_data
+         target: /var/lib/postgresql
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - ${DB_PORT}:5432
+
+volumes:
+  postgres_data:
